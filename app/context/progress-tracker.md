@@ -5,10 +5,11 @@ Update this file whenever the current phase, active feature, or implementation s
 ## Current Phase
 
 - Phase 1: Design System & UI Primitives ✅ COMPLETE
+- Phase 2: Editor Chrome (Navbar + Sidebar Shell) ✅ COMPLETE
 
 ## Current Goal
 
-- Define the immediate implementation goal here.
+- Implement `02-editor-chrome`: EditorNavbar (fixed top bar with sidebar toggle) and ProjectSidebar (floating overlay panel with tabs + new project button).
 
 ## Completed
 
@@ -17,11 +18,14 @@ Update this file whenever the current phase, active feature, or implementation s
 
 ## In Progress
 
-- None yet.
+- **02-editor-chrome**:
+  - [x] `components/editor/editor-navbar.tsx` — fixed-height top navbar, left/center/right sections, sidebar toggle with PanelLeftOpen/PanelLeftClose icons
+  - [x] `components/editor/project-sidebar.tsx` — floating overlay, slide-in from left, Projects header + close button, My Projects / Shared tabs, New Project button
+  - [x] Wired both components into `app/page.tsx` with shared `isSidebarOpen` state
 
 ## Next Up
 
-- Add the next planned feature unit here.
+- 03: Editor Canvas / main content area
 
 ## Open Questions
 
