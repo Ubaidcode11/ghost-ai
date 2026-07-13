@@ -1,9 +1,12 @@
-export default function Home() {
-  return (
-    <div className="flex flex-1 items-center justify-center min-h-full">
-      <span className="text-2xl font-semibold tracking-wide text-[var(--color-text-muted)]">
-        ghost AI
-      </span>
-    </div>
-  );
+import { auth } from "@clerk/nextjs/server";
+import { redirect } from "next/navigation";
+
+export default async function Home() {
+  const { isAuthenticated } = await auth();
+
+  if (isAuthenticated) {
+    redirect("/editor");
+  } else {
+    redirect("/sign-in");
+  }
 }

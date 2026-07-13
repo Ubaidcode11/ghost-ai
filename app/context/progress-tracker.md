@@ -6,22 +6,32 @@ Update this file whenever the current phase, active feature, or implementation s
 
 - Phase 1: Design System & UI Primitives ✅ COMPLETE
 - Phase 2: Editor Chrome (Navbar + Sidebar Shell) ✅ COMPLETE
+- Phase 3: Auth (Clerk integration) ✅ COMPLETE
 
 ## Current Goal
 
-- Implement `02-editor-chrome`: EditorNavbar (fixed top bar with sidebar toggle) and ProjectSidebar (floating overlay panel with tabs + new project button).
+- Next feature unit TBD.
 
 ## Completed
 
 - Next.js boilerplate cleanup (removed default files, stripped globals.css, replaced landing page with minimal ghost AI component).
 - **01-design-system**: Installed and configured shadcn/ui (Button, Card, Dialog, Input, Tabs, Textarea, ScrollArea). Installed lucide-react + class-variance-authority. Created lib/utils.ts with cn(). Wired full dark theme CSS token system into globals.css via @theme inline.
+- **02-editor-chrome**: EditorNavbar (fixed top bar with PanelLeft toggle), ProjectSidebar (floating overlay with tabs + New Project button), EditorShell (client wrapper wired into layout).
+- **03-auth**:
+  - Installed `@clerk/ui` for themes
+  - `proxy.ts` at project root — protected-first strategy, public routes from existing sign-in/sign-up env vars
+  - `ClerkProvider` wraps root layout with `dark` theme + CSS variable overrides (no hardcoded colors)
+  - `app/sign-in/[[...sign-in]]/page.tsx` — two-panel layout (left: logo + tagline + feature list, right: Clerk SignIn)
+  - `app/sign-up/[[...sign-up]]/page.tsx` — same two-panel structure
+  - `app/page.tsx` — server redirect: authenticated → `/editor`, unauthenticated → `/sign-in`
+  - `EditorShell` skips chrome on auth routes (`/sign-in`, `/sign-up`)
+  - `UserButton` added to `editor-navbar.tsx` right section
+  - `.env.local` extended with sign-in/sign-up URL vars and post-auth redirect vars
+  - `npm run build` ✅ passes
 
 ## In Progress
 
-- **02-editor-chrome**:
-  - [x] `components/editor/editor-navbar.tsx` — fixed-height top navbar, left/center/right sections, sidebar toggle with PanelLeftOpen/PanelLeftClose icons
-  - [x] `components/editor/project-sidebar.tsx` — floating overlay, slide-in from left, Projects header + close button, My Projects / Shared tabs, New Project button
-  - [x] Wired both components into `app/page.tsx` with shared `isSidebarOpen` state
+- None.
 
 ## Next Up
 
