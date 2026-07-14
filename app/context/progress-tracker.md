@@ -7,6 +7,7 @@ Update this file whenever the current phase, active feature, or implementation s
 - Phase 1: Design System & UI Primitives ✅ COMPLETE
 - Phase 2: Editor Chrome (Navbar + Sidebar Shell) ✅ COMPLETE
 - Phase 3: Auth (Clerk integration) ✅ COMPLETE
+- Phase 4: Project Dialogs & Editor Home ✅ COMPLETE
 
 ## Current Goal
 
@@ -28,6 +29,15 @@ Update this file whenever the current phase, active feature, or implementation s
   - `UserButton` added to `editor-navbar.tsx` right section
   - `.env.local` extended with sign-in/sign-up URL vars and post-auth redirect vars
   - `npm run build` ✅ passes
+- **04-project-dialogs**:
+  - `hooks/use-project-dialogs.ts` — central hook: dialog state, form state, loading state, mock project data, toSlug()
+  - `components/editor/dialogs/create-project-dialog.tsx` — name input + live slug preview
+  - `components/editor/dialogs/rename-project-dialog.tsx` — prefilled input, auto-focus, Enter submits
+  - `components/editor/dialogs/delete-project-dialog.tsx` — destructive confirm, no input
+  - `components/editor/project-sidebar.tsx` — rewritten with project list, rename/delete actions (owned only), mobile scrim backdrop
+  - `components/editor/editor-shell.tsx` — mounts all 3 dialogs, provides ProjectDialogContext
+  - `context/project-dialog-context.tsx` — context exposing openCreate() to child pages
+  - `app/editor/page.tsx` — editor home: heading + description + New Project button → Create dialog
 
 ## In Progress
 

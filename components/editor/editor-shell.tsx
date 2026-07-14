@@ -4,6 +4,11 @@ import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { EditorNavbar } from "@/components/editor/editor-navbar";
 import { ProjectSidebar } from "@/components/editor/project-sidebar";
+import { CreateProjectDialog } from "@/components/editor/dialogs/create-project-dialog";
+import { RenameProjectDialog } from "@/components/editor/dialogs/rename-project-dialog";
+import { DeleteProjectDialog } from "@/components/editor/dialogs/delete-project-dialog";
+import { useProjectDialogs } from "@/hooks/use-project-dialogs";
+import { ProjectDialogContext } from "@/context/project-dialog-context";
 
 interface EditorShellProps {
   children: React.ReactNode;
@@ -13,13 +18,29 @@ interface EditorShellProps {
 const AUTH_ROUTES = ["/sign-in", "/sign-up"];
 
 /**
- * EditorShell — client wrapper that owns sidebar open/close state.
- * Rendered inside the root layout so every page gets the navbar + sidebar,
- * except auth pages which render full-screen without chrome.
+ * EditorShell — client wrapper owning sidebar + all project dialog state.
+ * Provides ProjectDialogContext so any child page can trigger dialogs.
  */
 export function EditorShell({ children }: EditorShellProps) {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const pathname = usePathname();
+
+  const {
+    projects,
+    dialog,
+    isLoading,
+    createName,
+    setCreateName,
+    renameName,
+    setRenameName,
+    openCreate,
+    openRename,
+    openDelete,
+    closeDialog,
+    createProject,
+    renameProject,
+    deleteProject,
+  } = useProjectDialogs();
 
   const isAuthPage = AUTH_ROUTES.some((route) => pathname.startsWith(route));
 
@@ -28,19 +49,53 @@ export function EditorShell({ children }: EditorShellProps) {
   }
 
   return (
-    <div className="relative flex flex-col min-h-screen">
-      <EditorNavbar
-        isSidebarOpen={isSidebarOpen}
-        onToggleSidebar={() => setIsSidebarOpen((prev) => !prev)}
-      />
+    <ProjectDialogContext.Provider value={{ openCreate }}>
+      <div className="relative flex flex-col min-h-screen">
+        <EditorNavbar
+          isSidebarOpen={isSidebarOpen}
+          onToggleSidebar={() => setIsSidebarOpen((prev) => !prev)}
+        />
 
-      <ProjectSidebar
-        isOpen={isSidebarOpen}
-        onClose={() => setIsSidebarOpen(false)}
-      />
+        <ProjectSidebar
+          isOpen={isSidebarOpen}
+          onClose={() => setIsSidebarOpen(false)}
+          projects={projects}
+          onNewProject={openCreate}
+          onRenameProject={openRename}
+          onDeleteProject={openDelete}
+        />
 
-      {/* Page content sits below the fixed navbar */}
-      <main className="flex flex-1 flex-col pt-12">{children}</main>
-    </div>
+        {/* ── Dialogs ────────────────────────────────────────────────────── */}
+        <CreateProjectDialog
+          open={dialog.kind === "create"}
+          name={createName}
+          isLoading={isLoading}
+          onNameChange={setCreateName}
+          onConfirm={createProject}
+          onClose={closeDialog}
+        />
+
+        <RenameProjectDialog
+          open={dialog.kind === "rename"}
+          project={dialog.project}
+          name={renameName}
+          isLoading={isLoading}
+          onNameChange={setRenameName}
+          onConfirm={renameProject}
+          onClose={closeDialog}
+        />
+
+        <DeleteProjectDialog
+          open={dialog.kind === "delete"}
+          project={dialog.project}
+          isLoading={isLoading}
+          onConfirm={deleteProject}
+          onClose={closeDialog}
+        />
+
+        {/* Page content sits below the fixed navbar */}
+        <main className="flex flex-1 flex-col pt-12">{children}</main>
+      </div>
+    </ProjectDialogContext.Provider>
   );
 }
