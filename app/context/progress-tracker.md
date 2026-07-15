@@ -8,6 +8,7 @@ Update this file whenever the current phase, active feature, or implementation s
 - Phase 2: Editor Chrome (Navbar + Sidebar Shell) ✅ COMPLETE
 - Phase 3: Auth (Clerk integration) ✅ COMPLETE
 - Phase 4: Project Dialogs & Editor Home ✅ COMPLETE
+- Phase 5: Prisma Schema & Data Layer ✅ COMPLETE
 
 ## Current Goal
 
@@ -38,6 +39,15 @@ Update this file whenever the current phase, active feature, or implementation s
   - `components/editor/editor-shell.tsx` — mounts all 3 dialogs, provides ProjectDialogContext
   - `context/project-dialog-context.tsx` — context exposing openCreate() to child pages
   - `app/editor/page.tsx` — editor home: heading + description + New Project button → Create dialog
+- **05-prisma**:
+  - `prisma/models/project.prisma` — `Project` model (ownerId, name, description, status enum DRAFT/ARCHIVED, canvasJsonPath, timestamps, indexes on ownerId + createdAt) + `ProjectCollaborator` model (cascade delete relation, email, unique on projectId/email, indexes on email + projectId/createdAt)
+  - `prisma/schema.prisma` — `prisma-client` generator with output `../app/generated/prisma`
+  - `prisma.config.ts` — defines schema path, migrations path, datasource URL from `DATABASE_URL`
+  - `lib/prisma.ts` — cached singleton: branches on `prisma+postgres://` → Accelerate, otherwise → direct `@prisma/adapter-pg`; global cache for dev hot-reloads
+  - `prisma/migrations/20260715123253_init_project_models/migration.sql` — initial migration SQL (enum, 2 tables, 4 indexes, 1 unique, 1 FK)
+  - `prisma generate` ✅ — client generated to `app/generated/prisma/`
+  - `prisma db push` ✅ — schema applied via local `prisma dev` proxy
+  - `npm run build` ✅ passes
 
 ## In Progress
 
