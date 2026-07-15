@@ -7,11 +7,13 @@ import { ProjectSidebar } from "@/components/editor/project-sidebar";
 import { CreateProjectDialog } from "@/components/editor/dialogs/create-project-dialog";
 import { RenameProjectDialog } from "@/components/editor/dialogs/rename-project-dialog";
 import { DeleteProjectDialog } from "@/components/editor/dialogs/delete-project-dialog";
-import { useProjectDialogs } from "@/hooks/use-project-dialogs";
+import { useProjectActions } from "@/hooks/use-project-actions";
 import { ProjectDialogContext } from "@/context/project-dialog-context";
+import type { ProjectData } from "@/lib/project-data";
 
 interface EditorShellProps {
   children: React.ReactNode;
+  initialProjects?: ProjectData[];
 }
 
 // Routes where the editor chrome (navbar + sidebar) should NOT be shown
@@ -21,7 +23,7 @@ const AUTH_ROUTES = ["/sign-in", "/sign-up"];
  * EditorShell — client wrapper owning sidebar + all project dialog state.
  * Provides ProjectDialogContext so any child page can trigger dialogs.
  */
-export function EditorShell({ children }: EditorShellProps) {
+export function EditorShell({ children, initialProjects = [] }: EditorShellProps) {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const pathname = usePathname();
 
@@ -40,7 +42,7 @@ export function EditorShell({ children }: EditorShellProps) {
     createProject,
     renameProject,
     deleteProject,
-  } = useProjectDialogs();
+  } = useProjectActions(initialProjects);
 
   const isAuthPage = AUTH_ROUTES.some((route) => pathname.startsWith(route));
 

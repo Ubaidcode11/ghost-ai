@@ -11,11 +11,11 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import type { Project } from "@/hooks/use-project-dialogs";
+import type { ProjectData } from "@/lib/project-data";
 
 interface RenameProjectDialogProps {
   open: boolean;
-  project: Project | null;
+  project: ProjectData | null;
   name: string;
   isLoading: boolean;
   onNameChange: (value: string) => void;

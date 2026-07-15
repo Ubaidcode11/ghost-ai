@@ -20,11 +20,18 @@ export const metadata: Metadata = {
   description: "Ghost AI editor",
 };
 
-export default function RootLayout({
+import { currentUser } from "@clerk/nextjs/server";
+import { getUserProjects } from "@/lib/project-data";
+
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const user = await currentUser();
+  const email = user?.emailAddresses[0]?.emailAddress;
+  const initialProjects = user ? await getUserProjects(user.id, email) : [];
+
   return (
     <ClerkProvider
       appearance={{
@@ -50,7 +57,7 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
       >
         <body className="min-h-full flex flex-col">
-          <EditorShell>{children}</EditorShell>
+          <EditorShell initialProjects={initialProjects}>{children}</EditorShell>
         </body>
       </html>
     </ClerkProvider>

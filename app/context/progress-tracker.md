@@ -55,6 +55,11 @@ Update this file whenever the current phase, active feature, or implementation s
   - Owner checks and 401/403 responses handled correctly
   - `npm run build` ✅ passes
 
+- **07-wire-editor-home**: (Completed)
+  - Wired EditorShell and dialogs to API
+  - Server-side data fetching for initial project load in RootLayout
+  - Hook refactored to `useProjectActions` with API mutations
+
 ## In Progress
 
 - None.

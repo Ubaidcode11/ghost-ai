@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
-import type { Project } from "@/hooks/use-project-dialogs";
+import type { ProjectData as Project } from "@/lib/project-data";
 import { useState } from "react";
 
 interface ProjectSidebarProps {

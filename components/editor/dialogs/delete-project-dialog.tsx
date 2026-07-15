@@ -9,11 +9,11 @@ import {
   DialogFooter,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import type { Project } from "@/hooks/use-project-dialogs";
+import type { ProjectData } from "@/lib/project-data";
 
 interface DeleteProjectDialogProps {
   open: boolean;
-  project: Project | null;
+  project: ProjectData | null;
   isLoading: boolean;
   onConfirm: () => void;
   onClose: () => void;

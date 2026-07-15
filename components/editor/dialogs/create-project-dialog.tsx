@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { toSlug } from "@/hooks/use-project-dialogs";
+import { toSlug } from "@/lib/utils";
 
 interface CreateProjectDialogProps {
   open: boolean;
@@ -59,13 +59,13 @@ export function CreateProjectDialog({
           <p className="text-xs text-[var(--color-text-faint)] min-h-[1rem]">
             {slug ? (
               <>
-                <span className="text-[var(--color-text-muted)]">Slug: </span>
+                <span className="text-[var(--color-text-muted)]">Room ID: </span>
                 <span className="font-mono text-[var(--color-accent-primary)]">
                   {slug}
                 </span>
               </>
             ) : (
-              <span>Slug will appear here as you type</span>
+              <span>Room ID will appear here as you type</span>
             )}
           </p>
         </div>
