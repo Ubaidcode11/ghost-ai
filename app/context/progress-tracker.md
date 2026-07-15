@@ -9,6 +9,7 @@ Update this file whenever the current phase, active feature, or implementation s
 - Phase 3: Auth (Clerk integration) ✅ COMPLETE
 - Phase 4: Project Dialogs & Editor Home ✅ COMPLETE
 - Phase 5: Prisma Schema & Data Layer ✅ COMPLETE
+- Phase 6: Project APIs ✅ COMPLETE
 
 ## Current Goal
 
@@ -47,6 +48,11 @@ Update this file whenever the current phase, active feature, or implementation s
   - `prisma/migrations/20260715123253_init_project_models/migration.sql` — initial migration SQL (enum, 2 tables, 4 indexes, 1 unique, 1 FK)
   - `prisma generate` ✅ — client generated to `app/generated/prisma/`
   - `prisma db push` ✅ — schema applied via local `prisma dev` proxy
+  - `npm run build` ✅ passes
+- **06-project-apis**:
+  - `app/api/projects/route.ts` — GET (list) and POST (create) project routes
+  - `app/api/projects/[projectId]/route.ts` — PATCH (rename) and DELETE routes
+  - Owner checks and 401/403 responses handled correctly
   - `npm run build` ✅ passes
 
 ## In Progress
